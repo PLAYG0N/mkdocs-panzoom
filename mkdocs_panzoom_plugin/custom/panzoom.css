@@ -44,6 +44,16 @@ button:hover .panzoom-icon {
 .panzoom-min {
 }
 
+.panzoom-zoom-level {
+    min-width: 3.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.75em;
+    color: var(--md-default-fg-color--light);
+    font-variant-numeric: tabular-nums;
+}
+
 .panzoom-nav {
     --pz-nav-padding: 3px;
     position: absolute;

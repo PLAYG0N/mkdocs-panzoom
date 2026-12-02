@@ -133,6 +133,16 @@ plugins:
       full_screen: True # default False
 ```
 
+### Enable Controls
+
+Adds zoom out (-), zoom level (%), zoom in (+) and pan (left, right, up, down) buttons to the navigation of each diagram/image.
+
+```yml
+plugins:
+  - panzoom:
+      controls: True # default False
+```
+
 ## Automatic Zoom State Persistence
 
 The plugin automatically saves the zoom level and pan position for each diagram to your browser's localStorage. This means:

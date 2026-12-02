@@ -22,6 +22,23 @@ min_button = """<button class="panzoom-min panzoom-button panzoom-hidden">
     </svg>
 </button>"""
 
+def _control_button(css_class, path):
+    return f"""<button class="{css_class} panzoom-button">
+    <svg class="panzoom-icon" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+        <path d="{path}"></path>
+    </svg>
+</button>"""
+
+control_buttons = (
+    _control_button("panzoom-zoom-out", "M64 224h384v64H64z")
+    + """<span class="panzoom-zoom-level">100%</span>"""
+    + _control_button("panzoom-zoom-in", "M224 64h64v160h160v64H288v160h-64V288H64v-64h160z")
+    + _control_button("panzoom-pan-left", "M352 64l45 45-147 147 147 147-45 45L160 256z")
+    + _control_button("panzoom-pan-right", "M160 64l-45 45 147 147-147 147 45 45L352 256z")
+    + _control_button("panzoom-pan-up", "M64 352l45 45 147-147 147 147 45-45L256 160z")
+    + _control_button("panzoom-pan-down", "M64 160l45-45 147 147 147-147 45 45L256 352z")
+)
+
 def create_info_box(config):
     always_hint = config.get("always_show_hint",False)
     key = config.get("key")
@@ -72,6 +89,9 @@ def create_panzoom_box(config, id):
         nav_buttons += info_button
     if hint_location == "top" and always_hint:
         nav_class += " panzoom-nav-infobox-top"
+
+    if config.get("controls",False):
+        nav_buttons += control_buttons
 
     nav_buttons += reset_button
 
