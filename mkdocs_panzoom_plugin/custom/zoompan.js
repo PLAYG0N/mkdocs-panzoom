@@ -135,6 +135,40 @@ function add_buttons(box, instance) {
   box.addEventListener("keydown", function (e) {
     escapeFullScreen(e, box, max, min, instance); // Always reset to default browser zoom level
   });
+  add_controls(box, instance);
+}
+
+// Optional zoom in/out, zoom level and pan buttons (config: controls)
+const CONTROLS_ZOOM_STEP = 1.25;
+const CONTROLS_PAN_STEP = 100; // px
+
+function add_controls(box, instance) {
+  let level = box.querySelector(".panzoom-zoom-level");
+  if (level == undefined) {
+    return;
+  }
+  let zoom = (ratio) => {
+    // zoom around the centre of the box
+    instance.smoothZoom(box.clientWidth / 2, box.clientHeight / 2, ratio);
+  };
+  let pan = (dx, dy) => instance.moveBy(dx, dy, true);
+  let on_click = (selector, action) => {
+    box.querySelector(selector).addEventListener("click", action);
+  };
+
+  on_click(".panzoom-zoom-in", () => zoom(CONTROLS_ZOOM_STEP));
+  on_click(".panzoom-zoom-out", () => zoom(1 / CONTROLS_ZOOM_STEP));
+  // arrows move the view, so the diagram moves the opposite way
+  on_click(".panzoom-pan-left", () => pan(CONTROLS_PAN_STEP, 0));
+  on_click(".panzoom-pan-right", () => pan(-CONTROLS_PAN_STEP, 0));
+  on_click(".panzoom-pan-up", () => pan(0, CONTROLS_PAN_STEP));
+  on_click(".panzoom-pan-down", () => pan(0, -CONTROLS_PAN_STEP));
+
+  let show_level = () => {
+    level.textContent = Math.round(instance.getTransform().scale * 100) + "%";
+  };
+  instance.on("transform", show_level);
+  show_level();
 }
 
 function activate_zoom_pan() {

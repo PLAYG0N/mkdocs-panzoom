@@ -29,6 +29,7 @@ class PanZoomExtension(Extension):
     def __init__(self, **kwargs):
         self.config = {
             'full_screen': [False, 'Enables fullscreen'],
+            'controls': [False, 'Zoom in/out, zoom level and pan buttons'],
             'always_show_hint': [False, 'Permanently show hint'],
             'key': ['alt', 'Key to hold to enable panzoom'],
             'selectors': [[".mermaid", ".d2"], 'Selectors on which to enable panzoom'],
