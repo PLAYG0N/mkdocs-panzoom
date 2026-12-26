@@ -175,14 +175,14 @@ plugins:
       full_screen: True # default False
 ```
 
-### Enable Controls
+### Controls
 
-Adds zoom out (-), zoom level (%), zoom in (+) and pan (left, right, up, down) buttons to the navigation of each diagram/image.
+Zoom, pan and reset buttons are shown in the bottom right of each diagram/image. To disable them (the reset button then moves to the top right):
 
 ```yaml
 plugins:
   - panzoom:
-      controls: True # default False
+      controls: False # default True
 ```
 
 ## Automatic Zoom State Persistence
