@@ -1,0 +1,174 @@
+.panzoom-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    /*border-color: grey;
+    border-width: 1px;
+    border-style: solid;*/
+    margin-bottom: 5px;
+    background-color: var(--md-code-bg-color);
+    top: 0;
+}
+
+.mermaid {
+    top: 0;
+}
+
+.panzoom-icon {
+    width: 1.125em;
+    /* fill: var(--md-default-fg-color--lightest); */
+    fill: var(--md-default-fg-color--light);
+    transition: 0.25s;
+}
+
+.panzoom-button {
+    width: 1.5em;
+    height: 1.5em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:hover .panzoom-icon {
+    fill: var(--md-accent-fg-color);
+}
+
+:hover > * > * > .panzoom-icon {
+    fill: var(--md-default-fg-color--light);
+}
+
+.panzoom-hidden {
+    display: none;
+}
+
+.panzoom-min {
+}
+
+/* room for the nav and the controls on small diagrams */
+.panzoom-has-controls {
+    min-height: 10em;
+}
+
+.panzoom-controls {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    grid-template-areas:
+        ".    up    in"
+        "left reset right"
+        ".    down  out";
+    gap: 3px;
+    z-index: 3;
+    opacity: 90%;
+}
+
+/* keep the hint at the bottom and the controls above it */
+.panzoom-has-controls:has(> .panzoom-info-box-bottom:not(.panzoom-hidden)) {
+    box-sizing: border-box;
+    min-height: calc(10em + 40px);
+    padding-bottom: 40px;
+}
+
+.panzoom-has-controls > .panzoom-info-box-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.panzoom-has-controls:has(> .panzoom-info-box-bottom:not(.panzoom-hidden)) .panzoom-controls {
+    bottom: 50px;
+}
+
+.panzoom-controls .panzoom-button {
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    /* fallbacks for themes other than material */
+    background-color: var(--md-default-bg-color, #fff);
+    border: 1px solid var(--md-default-fg-color--lightest, #ccc);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.panzoom-controls .panzoom-icon {
+    width: 1em;
+    height: 1em;
+}
+
+.panzoom-pan-up { grid-area: up; }
+.panzoom-pan-down { grid-area: down; }
+.panzoom-pan-left { grid-area: left; }
+.panzoom-pan-right { grid-area: right; }
+.panzoom-zoom-in { grid-area: in; }
+.panzoom-zoom-out { grid-area: out; }
+.panzoom-controls .panzoom-reset { grid-area: reset; }
+
+.panzoom-nav {
+    --pz-nav-padding: 3px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    display: flex;
+    justify-content: flex-end;
+    column-gap: 5px;
+    z-index: 3;
+    background-color: var(--md-default-bg-color);
+    opacity: 90%;
+    padding: var(--pz-nav-padding);
+    border-radius: 4px;
+}
+
+.panzoom-nav-infobox-top {
+    position: absolute;
+    right: 10px;
+    /* top: 10px; */
+    top: 50px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 5px;
+    z-index: 3;
+}
+
+.panzoom-info-box-bottom {
+    position: relative;
+    padding-top: 15px;
+    font-size: 1em;
+    text-align: center;
+    z-index: 3;
+    background-color: var(--md-default-bg-color);
+    color: var(--md-default-fg-color--light);
+}
+
+.panzoom-info-box-top {
+    position: relative;
+    padding-bottom: 15px;
+    font-size: 1em;
+    text-align: center;
+    z-index: 3;
+    background-color: var(--md-default-bg-color);
+    color: var(--md-default-fg-color--light);
+}
+
+.panzoom-fullscreen {
+    position: fixed;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+
+.panzoom-fullscreen .panzoom-info-box {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.panzoom-fullscreen img {
+    max-width: 100%;
+    max-height: 100%;
+}
