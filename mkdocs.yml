@@ -61,6 +61,7 @@ plugins:
         - Mermaid/excluded.md
       include_selectors:
         - "img"
+      # controls: False
       # exclude_selectors:
       #   - ".pz-ignore"
       # hint_location: top
