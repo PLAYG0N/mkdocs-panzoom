@@ -22,6 +22,24 @@ min_button = """<button class="panzoom-min panzoom-button panzoom-hidden">
     </svg>
 </button>"""
 
+def _control_button(css_class, label, view_box, path):
+    return f"""<button type="button" class="{css_class} panzoom-button" title="{label}" aria-label="{label}">
+    <svg class="panzoom-icon" viewBox="{view_box}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="{path}"></path>
+    </svg>
+</button>"""
+
+# Placed on a 3x3 grid by the css, the reset button goes in the centre
+control_buttons = "\n".join([
+    _control_button("panzoom-pan-up", "Pan up", "0 0 448 512", "M201.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L224 173.3 54.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"),
+    _control_button("panzoom-zoom-in", "Zoom in", "0 0 512 512", "M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.1-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208m-208-96c-13.3 0-24 10.7-24 24v48h-48c-13.3 0-24 10.7-24 24s10.7 24 24 24h48v48c0 13.3 10.7 24 24 24s24-10.7 24-24v-48h48c13.3 0 24-10.7 24-24s-10.7-24-24-24h-48v-48c0-13.3-10.7-24-24-24"),
+    _control_button("panzoom-pan-left", "Pan left", "0 0 320 512", "M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"),
+    reset_button,
+    _control_button("panzoom-pan-right", "Pan right", "0 0 320 512", "M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"),
+    _control_button("panzoom-pan-down", "Pan down", "0 0 448 512", "M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"),
+    _control_button("panzoom-zoom-out", "Zoom out", "0 0 512 512", "M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.1-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208m-280-24c-13.3 0-24 10.7-24 24s10.7 24 24 24h144c13.3 0 24-10.7 24-24s-10.7-24-24-24z"),
+])
+
 def create_info_box(config):
     always_hint = config.get("always_show_hint",False)
     key = config.get("key")
@@ -73,16 +91,31 @@ def create_panzoom_box(config, id):
     if hint_location == "top" and always_hint:
         nav_class += " panzoom-nav-infobox-top"
 
-    nav_buttons += reset_button
+    box_class = "panzoom-box"
+    controls = ""
+
+    if config.get("controls",True):
+        # the reset button is part of the controls
+        box_class += " panzoom-has-controls"
+        controls = f"""<div class="panzoom-controls">
+    {control_buttons}
+    </div>"""
+    else:
+        nav_buttons += reset_button
 
     if config.get("full_screen",False):
         nav_buttons += max_button + min_button
 
-    return f"""<div class="panzoom-box" data-key="{key}" id="{"panzoom" + str(id)}" oncontextmenu="return false;">
-    {placeholder_info_top}
-    <nav class="{nav_class}">
+    nav = ""
+    if nav_buttons:
+        nav = f"""<nav class="{nav_class}">
     {nav_buttons}
-    </nav>
+    </nav>"""
+
+    return f"""<div class="{box_class}" data-key="{key}" id="{"panzoom" + str(id)}" oncontextmenu="return false;">
+    {placeholder_info_top}
+    {nav}
     \\1 
+    {controls}
     {placeholder_info_bottom}
 </div>"""

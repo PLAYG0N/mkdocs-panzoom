@@ -133,6 +133,16 @@ plugins:
       full_screen: True # default False
 ```
 
+### Controls
+
+Zoom, pan and reset buttons are shown in the bottom right of each diagram/image. To disable them (the reset button then moves to the top right):
+
+```yml
+plugins:
+  - panzoom:
+      controls: False # default True
+```
+
 ## Automatic Zoom State Persistence
 
 The plugin automatically saves the zoom level and pan position for each diagram to your browser's localStorage. This means:

@@ -44,6 +44,66 @@ button:hover .panzoom-icon {
 .panzoom-min {
 }
 
+/* room for the nav and the controls on small diagrams */
+.panzoom-has-controls {
+    min-height: 10em;
+}
+
+.panzoom-controls {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    grid-template-areas:
+        ".    up    in"
+        "left reset right"
+        ".    down  out";
+    gap: 3px;
+    z-index: 3;
+    opacity: 90%;
+}
+
+/* keep the hint at the bottom and the controls above it */
+.panzoom-has-controls:has(> .panzoom-info-box-bottom:not(.panzoom-hidden)) {
+    box-sizing: border-box;
+    min-height: calc(10em + 40px);
+    padding-bottom: 40px;
+}
+
+.panzoom-has-controls > .panzoom-info-box-bottom {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+.panzoom-has-controls:has(> .panzoom-info-box-bottom:not(.panzoom-hidden)) .panzoom-controls {
+    bottom: 50px;
+}
+
+.panzoom-controls .panzoom-button {
+    width: 2em;
+    height: 2em;
+    padding: 0;
+    /* fallbacks for themes other than material */
+    background-color: var(--md-default-bg-color, #fff);
+    border: 1px solid var(--md-default-fg-color--lightest, #ccc);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.panzoom-controls .panzoom-icon {
+    width: 1em;
+    height: 1em;
+}
+
+.panzoom-pan-up { grid-area: up; }
+.panzoom-pan-down { grid-area: down; }
+.panzoom-pan-left { grid-area: left; }
+.panzoom-pan-right { grid-area: right; }
+.panzoom-zoom-in { grid-area: in; }
+.panzoom-zoom-out { grid-area: out; }
+.panzoom-controls .panzoom-reset { grid-area: reset; }
+
 .panzoom-nav {
     --pz-nav-padding: 3px;
     position: absolute;
